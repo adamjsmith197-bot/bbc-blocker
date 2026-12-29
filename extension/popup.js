@@ -10,8 +10,24 @@ async function init(){
     if(el.id!=='netflix')await dnr.updateEnabledRulesets(el.checked?{enableRulesetIds:[el.id]}:{disableRulesetIds:[el.id]});
     await chrome.storage.local.set({[el.id]:el.checked});
    }catch(e){document.querySelector('output').textContent=e.message}
-   finally{el.disabled=false}
+   finally{el.disabled=false;if(el.id==='netflix')setTimeout(report,250)}
   };
  }
 }
 init();
+
+async function report(){
+ const {netflix,nfSelected,nfProfiles=[]}=await chrome.storage.local.get(['netflix','nfSelected','nfProfiles']);
+ let text=netflix?(nfSelected?nfProfiles.length+' profiles selected':'All profiles in this browser'):'Netflix filter off';
+ if(netflix)try{
+  const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
+  const info=await chrome.tabs.sendMessage(tab.id,'netflix-status');
+  if(info.eligible){
+   const matched=nfProfiles.find(p=>p.name.trim().normalize('NFC').toLowerCase()===info.viewer);
+   if(nfSelected)text=matched?'Filtering '+matched.name:info.viewer?'Profile not selected':'No profile recognised · unfiltered';
+   text+=' · '+info.hidden+' cards hidden';
+  }
+ }catch{}
+ document.getElementById('nfStatus').textContent=text;
+}
+report();

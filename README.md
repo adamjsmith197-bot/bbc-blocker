@@ -25,9 +25,16 @@ Publish the docs directory on main with GitHub Pages. When changing extension fi
 
 The guide records selected UK listings with a check date, platform source and a separate source for the BBC connection. A broadcast credit does not establish a production credit or financial interest. See the guide for attribution. Broadcast metadata from TVmaze is available under CC BY-SA 4.0.
 
-In 0.6.0 the Netflix website permission supports optional card hiding. Your browser may request renewed approval on upgrade. The feature is off by default. Only known IDs on recognised cards are matched. The extension does not disable playback or modify account preferences. TV apps, individual episodes and unfamiliar layouts are outside coverage.
+## Netflix profile filtering · 0.7.0
 
-When enabled and used, the extension checks the fixed public netflix-ids.json feed at most once per day. The feed contains only numbers as strings, with a local fallback. No viewing history is sent to the project. GitHub Pages receives a normal web request. Turn off the switch to restore cards.
+[Try the interactive demo](https://adamjsmith197-bot.github.io/bbc-blocker/netflix-demo.html) without a Netflix account. It uses fictional profiles, keeps changes in memory and resets on reload.
 
-Edit docs/catalogue.json after checking the connection and UK platforms, then run python build.py. The builder updates the HTML list, the published ID feed, the extension fallback and the downloadable ZIP. Avoid publishing unverified Netflix IDs. The weekly catalogue review runs separately from the extension.
+1. Extract the new ZIP and load the folder in Chrome or Edge. For an existing installation update the files, reload the extension and refresh Netflix tabs.
+2. Open the extension popup and choose **Profiles & title checklist**. Select everyone or add exact, unique profile display names in selected mode. Each list has separate exceptions. Switch on filtering.
+3. Choose your Netflix profile in that tab and check the popup for its status. Visible profile names and profile selections are used when available. An unknown name leaves the tab unfiltered in selected mode. Duplicate names, multiple accounts or switching profiles in another tab can cause incorrect detection.
+4. The extension hides recognised cards and covers matching title or watch URLs, attempting to pause media. UK series IDs are not individual episode IDs. This is a browser preference, not parental enforcement. Changes to Netflix layouts and other devices can bypass it.
+5. For TVs and apps, choose the same profile in [Netflix parental controls](https://www.netflix.com/settings/restrictions), verify on Netflix and enter the titles. The checklist is manual. Marking Done never modifies your account. Related titles can be affected. See [Netflix guidance](https://help.netflix.com/en/node/114276).
 
+No credentials are collected. Selected names, exceptions, checklist entries and cached catalogue data stay in extension storage in this browser. In selected mode a profile hint can be held in session storage per tab. The extension sends no profile names or viewing history to the project. The fixed public netflix-titles.json feed contains titles, years and IDs only. It is checked daily when enabled and in use, with a manual refresh, hourly retries on failure and cached or bundled fallback. The old netflix-ids.json feed remains for earlier releases.
+
+Edit docs/catalogue.json only after checking the BBC connection and current UK listings. Run python build.py to rebuild the directory, both feeds, standalone demo and extension ZIP. Keep manifest.json at the ZIP root. Test with python test_profiles.py using Playwright Chromium. The weekly review runs separately from the extension.

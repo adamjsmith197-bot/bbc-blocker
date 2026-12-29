@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix profiles · BBC Blocker</title>
+<link rel="stylesheet" href="profiles.css"><script defer src="profiles.js"></script></head>
+<body><main>
+<header class="row"><strong>∕ &nbsp; BBC BLOCKER</strong><b id="badge">Browser settings</b></header>
+<section class="hero"><h1>Netflix profiles</h1>
+<p id="intro">Choose who gets the filter on this browser. New titles from the UK list are included automatically when filtering is on.</p>
+<div class="row"><label class="toggle"><input id="enabled" type="checkbox"> Filter Netflix in this browser</label><span id="scope"></span></div></section>
+<section id="sim" hidden><h2>Try the filter</h2>
+<div class="row"><label>Viewing as <select id="viewer"></select></label><button id="simulate">Simulate a new listing</button></div>
+<p id="simResult" aria-live="polite"></p><div id="examples"></div></section>
+<div class="grid">
+<section><h2>Who gets filtered?</h2>
+<label class="choice"><input type="radio" name="scope" id="all"> Everyone in this browser</label>
+<label class="choice"><input type="radio" name="scope" id="selected"> Selected profiles only</label>
+<div id="names"><p>Use each exact Netflix display name. Choose a profile to edit its exceptions and checklist.</p>
+<div id="people"></div>
+<form class="row" id="add"><input type="text" id="name" required maxlength="80" aria-label="Netflix profile name" placeholder="Profile name"><button>Add</button></form>
+<p id="warn" role="alert"></p>
+<p>Names stay in this browser. Profiles with identical names cannot be told apart. An unidentified profile is left unfiltered in selected mode.</p></div></section>
+<section><h2>TVs and mobile apps</h2>
+<p>Use Netflix’s own Title Restrictions to apply a block across devices.</p>
+<ol><li>Choose the right profile on Netflix and verify your identity there.</li><li>Copy a title below, search for it under Title Restrictions and select the correct match.</li><li>Mark it done here after saving. Netflix may block related titles too.</li></ol>
+<a href="https://www.netflix.com/settings/restrictions" id="account" target="_blank" rel="noreferrer">Open parental controls ↗</a> <a href="https://help.netflix.com/en/node/114276" target="_blank" rel="noreferrer">Help ↗</a></section></div>
+<section><div class="row"><h2 id="heading">Your list</h2><button id="refresh">Check for updates</button></div>
+<p id="updated"></p><p id="summary" aria-live="polite"></p>
+<p>Allow leaves a title visible in this browser. Done is your own record and never changes or verifies your Netflix account.</p>
+<div class="row"><input id="query" type="search" placeholder="Find a series" aria-label="Search titles"><label><input type="checkbox" id="todo"> Pending only</label></div>
+<div id="titles"></div></section>
+<footer>Matching cards and title links can be filtered on Netflix’s website. Unrecognised layouts, episode IDs and native apps can bypass this. Use parental controls for enforced restrictions.</footer>
+</main></body></html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix profiles · BBC Blocker</title>
+<style>*{box-sizing:border-box}
+body{background:#fffaf0;color:#191a16;font:16px/1.5 Arial,sans-serif;margin:0}
+main{width:min(990px,92%);margin:auto}
+header{padding:24px 0}header strong{font-size:21px;font-weight:950;letter-spacing:-.7px}
+#badge{border:1px solid;padding:5px 12px;border-radius:30px;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.06em;line-height:1.05}h2{font-size:22px;letter-spacing:-.035em}
+section{background:white;padding:24px;border:2px solid;border-radius:10px;margin-bottom:18px;min-width:0}
+.hero{background:#ffda40;padding:30px}.hero p{max-width:680px;font-size:18px;color:inherit}.hero .row{margin-top:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+p,li,footer{color:#474841;font-size:15px}p{margin:10px 0}ol{padding-left:21px}li{margin:5px 0}
+button,input,select{font:inherit;color:inherit;border-radius:6px;border:1px solid #999;padding:9px;max-width:100%;background:white}
+button,a,label{cursor:pointer}button,a{font-weight:bold;font-size:14px}a{color:inherit;margin-right:10px}button:hover{background:#f4ead1}button:disabled{opacity:.6}
+button[aria-pressed=true],.toggle,#add button{background:#191a16;color:white;border-color:#191a16}
+input[type=checkbox],input[type=radio]{accent-color:#08705a;width:18px;height:18px;vertical-align:middle;margin:0 5px 0 0}
+.toggle{padding:12px;border-radius:7px;font-weight:bold}
+.choice{display:block;margin:10px 0}
+input[type=text],input[type=search]{flex:1;min-width:120px}
+#people .row{margin-bottom:8px}#people button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}
+#heading{overflow-wrap:anywhere}#summary,#simResult{font-weight:bold;color:#075e4f}
+#titles .row{padding:14px 0;border-bottom:1px solid #deded4}
+#titles .row>span{flex:1;min-width:190px;overflow-wrap:anywhere}
+#titles small{display:block;color:#626559}#titles label{font-size:14px}
+#sim{background:#ece9ff}#sim .row{margin:14px 0}
+#examples{display:flex;gap:6px;flex-wrap:wrap}#examples span{padding:6px 10px;background:white;border-radius:5px;font-size:14px}
+footer{padding:0 0 30px}#warn{color:#982e15}
+@media(max-width:700px){.grid{display:block}section,.hero,#sim{padding:16px}#titles .row>span{flex-basis:100%}header strong{font-size:17px}}
+</style></head>
+<body><main>
+<header class="row"><strong>∕ &nbsp; BBC BLOCKER</strong><b id="badge">Browser settings</b></header>
+<section class="hero"><h1>Netflix profiles</h1>
+<p id="intro">Choose who gets the filter on this browser. New titles from the UK list are included automatically when filtering is on.</p>
+<div class="row"><label class="toggle"><input id="enabled" type="checkbox"> Filter Netflix in this browser</label><span id="scope"></span></div></section>
+<section id="sim" hidden><h2>Try the filter</h2>
+<div class="row"><label>Viewing as <select id="viewer"></select></label><button id="simulate">Simulate a new listing</button></div>
+<p id="simResult" aria-live="polite"></p><div id="examples"></div></section>
+<div class="grid">
+<section><h2>Who gets filtered?</h2>
+<label class="choice"><input type="radio" name="scope" id="all"> Everyone in this browser</label>
+<label class="choice"><input type="radio" name="scope" id="selected"> Selected profiles only</label>
+<div id="names"><p>Use each exact Netflix display name. Choose a profile to edit its exceptions and checklist.</p>
+<div id="people"></div>
+<form class="row" id="add"><input type="text" id="name" required maxlength="80" aria-label="Netflix profile name" placeholder="Profile name"><button>Add</button></form>
+<p id="warn" role="alert"></p>
+<p>Names stay in this browser. Profiles with identical names cannot be told apart. An unidentified profile is left unfiltered in selected mode.</p></div></section>
+<section><h2>TVs and mobile apps</h2>
+<p>Use Netflix’s own Title Restrictions to apply a block across devices.</p>
+<ol><li>Choose the right profile on Netflix and verify your identity there.</li><li>Copy a title below, search for it under Title Restrictions and select the correct match.</li><li>Mark it done here after saving. Netflix may block related titles too.</li></ol>
+<a href="https://www.netflix.com/settings/restrictions" id="account" target="_blank" rel="noreferrer">Open parental controls ↗</a> <a href="https://help.netflix.com/en/node/114276" target="_blank" rel="noreferrer">Help ↗</a></section></div>
+<section><div class="row"><h2 id="heading">Your list</h2><button id="refresh">Check for updates</button></div>
+<p id="updated"></p><p id="summary" aria-live="polite"></p>
+<p>Allow leaves a title visible in this browser. Done is your own record and never changes or verifies your Netflix account.</p>
+<div class="row"><input id="query" type="search" placeholder="Find a series" aria-label="Search titles"><label><input type="checkbox" id="todo"> Pending only</label></div>
+<div id="titles"></div></section>
+<footer>Matching cards and title links can be filtered on Netflix’s website. Unrecognised layouts, episode IDs and native apps can bypass this. Use parental controls for enforced restrictions.</footer>
+</main><script>window.sampleShows=[{"id": "81759464", "title": "A Good Girl's Guide to Murder", "year": "2024"}, {"id": "80235864", "title": "Bodyguard", "year": "2018"}, {"id": "81516751", "title": "Cunk on Earth", "year": "2022"}, {"id": "80007225", "title": "Happy Valley", "year": "2014"}, {"id": "81332052", "title": "Inside Man", "year": "2022"}, {"id": "80177090", "title": "Killing Eve", "year": "2018"}, {"id": "70263817", "title": "Line of Duty", "year": "2012"}, {"id": "70175633", "title": "Luther", "year": "2010"}, {"id": "80002479", "title": "Peaky Blinders", "year": "2013"}, {"id": "80074249", "title": "The Last Kingdom", "year": "2015"}];
+const $=id=>document.getElementById(id),demo=location.protocol!=='chrome-extension:';
+const clean=name=>name.trim().normalize('NFC').toLowerCase();
+const entry=name=>({name,allow:[],done:[]});
+let state,rows=[],index=0,status='';
+const current=()=>state.nfSelected?state.nfProfiles[index]:state.nfAll;
+function element(tag,text){
+ const el=document.createElement(tag);el.textContent=text;return el
+}
+function button(text,fn){
+ const el=element('button',text);el.onclick=fn;return el
+}
+async function save(){
+ if(!demo)await chrome.storage.local.set(state);
+ render();
+}
+function preview(){
+ if(!demo)return;
+ const name=$('viewer').value;
+ const person=state.nfSelected?state.nfProfiles.find(row=>clean(row.name)===clean(name)):state.nfAll;
+ const filter=!!(state.netflix&&person);
+ const visible=rows.filter(t=>!filter||person.allow.includes(t.id));
+ $('simResult').textContent=name+' · '+(filter?'Filter on':'Filter off')+' · '+(rows.length-visible.length)+' hidden out of '+rows.length+' listed series';
+ $('examples').replaceChildren(...['Other programmes',...visible.map(t=>t.title)].map(t=>element('span',t)));
+}
+function render(){
+ $('enabled').checked=state.netflix;
+ $('selected').checked=state.nfSelected;
+ $('all').checked=!state.nfSelected;
+ $('names').hidden=!state.nfSelected;
+ $('scope').textContent=!state.netflix?'Off':state.nfSelected?state.nfProfiles.length+' selected':'All profiles';
+ $('people').replaceChildren();
+ state.nfProfiles.forEach((profile,i)=>{
+  const row=element('div','');row.className='row';
+  const select=button(profile.name,()=>{index=i;render()});
+  select.setAttribute('aria-pressed',i===index);
+  row.append(select,button('Remove',()=>{
+   if(!confirm('Remove this local profile and its checklist? Netflix settings stay as they are.'))return;
+   state.nfProfiles.splice(i,1);index=0;save();
+  }));
+  $('people').append(row);
+ });
+ if(demo){
+  const old=$('viewer').value;
+  const viewers=[...new Set(['Alex','Sam','Guest',...state.nfProfiles.map(p=>p.name)])];
+  $('viewer').replaceChildren(...viewers.map(v=>new Option(v,v)));
+  if(viewers.includes(old))$('viewer').value=old;
+ }
+ $('updated').textContent=status;
+ list();preview();
+}
+function list(){
+ const person=current(),container=$('titles');
+ container.replaceChildren();
+ $('heading').textContent=person?'List for '+person.name:'Choose a profile';
+ if(!person){$('summary').textContent='Add a name above to start filtering.';return}
+ const pending=t=>!person.allow.includes(t.id)&&!person.done.includes(t.id);
+ const included=rows.filter(t=>!person.allow.includes(t.id));
+ $('summary').textContent=included.length+' of '+rows.length+' titles selected · '+rows.filter(pending).length+' pending on Netflix';
+ for(const t of rows.filter(t=>(!$('todo').checked||pending(t))&&clean(t.title).includes(clean($('query').value)))){
+  const row=element('div','');row.className='row';
+  const label=element('span',t.title);label.append(element('small',t.year+' · Netflix ID '+t.id));
+  const copy=button('Copy title',async()=>{
+   try{await navigator.clipboard.writeText(t.title);copy.textContent='Copied'}catch{copy.textContent='Select the title to copy'}
+  });
+  row.append(label,copy);
+  for(const [prop,title] of [['allow','Allow'],['done','Done']]){
+   const box=element('input','');box.type='checkbox';box.checked=person[prop].includes(t.id);
+   box.setAttribute('aria-label',title+' '+t.title);
+   box.onchange=()=>{
+    person[prop]=person[prop].filter(v=>v!==t.id);
+    if(box.checked)person[prop].push(t.id);
+    save();
+   };
+   const l=element('label','');l.append(box,title);row.append(l)
+  }
+  container.append(row);
+ }
+ if(!container.childElementCount)container.textContent='No matching titles.';
+}
+async function refresh(force=false){
+ $('refresh').disabled=true;
+ try{
+  const data=await chrome.runtime.sendMessage(force?'refresh':'catalogue');
+  if(!data?.rows)throw Error();
+  rows=data.rows;
+  status=(data.offline?'Update failed. ':'')+(data.refreshed?'Last successful check '+new Date(data.refreshed).toLocaleString('en-GB'):'Using the bundled UK list.');
+ }catch{status='Could not load titles. Reopen the extension and try again.'}
+ finally{$('refresh').disabled=false;render()}
+}
+async function init(){
+ state=demo?{netflix:true,nfSelected:true,nfProfiles:[entry('Alex'),entry('Sam')],nfAll:entry('Everyone')}:
+  await chrome.storage.local.get({netflix:false,nfSelected:false,nfProfiles:[],nfAll:entry('Everyone')});
+ if(demo){
+  $('sim').hidden=false;$('refresh').hidden=true;$('account').hidden=true;
+  $('badge').textContent='Demo · sample profiles';
+  $('intro').textContent='Try the controls without signing in. This simulation resets when you reload and never changes Netflix or your browser settings.';
+  $('enabled').parentNode.lastChild.textContent=' Filter demo titles';
+  rows=window.sampleShows.slice();
+  status='Sample UK list. Try allowing one title for Alex, then switch the viewer to Sam or Guest.';
+  $('simulate').onclick=()=>{rows.push({id:'demo',title:'Example new series',year:'Demo'});$('simulate').disabled=true;status='New listing added to every checklist · Example new series';render()};
+  $('viewer').onchange=preview;render();
+ }else{
+  await refresh();
+  chrome.storage.onChanged.addListener((changes,area)=>{
+   if(area!=='local')return;
+   for(const key of Object.keys(state))if(changes[key])state[key]=changes[key].newValue;
+   if(changes.storedShows)rows=changes.storedShows.newValue;
+   if(changes.refreshed)status='Last successful check '+new Date(changes.refreshed.newValue).toLocaleString('en-GB');
+   if(changes.storedShows||changes.netflix||changes.nfProfiles||changes.nfAll||changes.nfSelected)render()
+  });
+ }
+ $('enabled').onchange=async()=>{state.netflix=$('enabled').checked;await save();if(!demo&&state.netflix)refresh()};
+ $('selected').onchange=$('all').onchange=()=>{state.nfSelected=$('selected').checked;index=0;save()};
+ $('query').oninput=$('todo').onchange=list;
+ $('refresh').onclick=()=>refresh(true);
+ $('add').onsubmit=e=>{
+  e.preventDefault();const name=$('name').value.trim();
+  if(!name||state.nfProfiles.some(p=>clean(p.name)===clean(name))){$('warn').textContent='Enter a unique display name.';return}
+  $('warn').textContent='';$('name').value='';
+  index=state.nfProfiles.push(entry(name))-1;save();
+ };
+}
+init();
+</script></body></html>

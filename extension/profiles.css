@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{background:#fffaf0;color:#191a16;font:16px/1.5 Arial,sans-serif;margin:0}
+main{width:min(990px,92%);margin:auto}
+header{padding:24px 0}header strong{font-size:21px;font-weight:950;letter-spacing:-.7px}
+#badge{border:1px solid;padding:5px 12px;border-radius:30px;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.06em;line-height:1.05}h2{font-size:22px;letter-spacing:-.035em}
+section{background:white;padding:24px;border:2px solid;border-radius:10px;margin-bottom:18px;min-width:0}
+.hero{background:#ffda40;padding:30px}.hero p{max-width:680px;font-size:18px;color:inherit}.hero .row{margin-top:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+p,li,footer{color:#474841;font-size:15px}p{margin:10px 0}ol{padding-left:21px}li{margin:5px 0}
+button,input,select{font:inherit;color:inherit;border-radius:6px;border:1px solid #999;padding:9px;max-width:100%;background:white}
+button,a,label{cursor:pointer}button,a{font-weight:bold;font-size:14px}a{color:inherit;margin-right:10px}button:hover{background:#f4ead1}button:disabled{opacity:.6}
+button[aria-pressed=true],.toggle,#add button{background:#191a16;color:white;border-color:#191a16}
+input[type=checkbox],input[type=radio]{accent-color:#08705a;width:18px;height:18px;vertical-align:middle;margin:0 5px 0 0}
+.toggle{padding:12px;border-radius:7px;font-weight:bold}
+.choice{display:block;margin:10px 0}
+input[type=text],input[type=search]{flex:1;min-width:120px}
+#people .row{margin-bottom:8px}#people button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}
+#heading{overflow-wrap:anywhere}#summary,#simResult{font-weight:bold;color:#075e4f}
+#titles .row{padding:14px 0;border-bottom:1px solid #deded4}
+#titles .row>span{flex:1;min-width:190px;overflow-wrap:anywhere}
+#titles small{display:block;color:#626559}#titles label{font-size:14px}
+#sim{background:#ece9ff}#sim .row{margin:14px 0}
+#examples{display:flex;gap:6px;flex-wrap:wrap}#examples span{padding:6px 10px;background:white;border-radius:5px;font-size:14px}
+footer{padding:0 0 30px}#warn{color:#982e15}
+@media(max-width:700px){.grid{display:block}section,.hero,#sim{padding:16px}#titles .row>span{flex-basis:100%}header strong{font-size:17px}}
