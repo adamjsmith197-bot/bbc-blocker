@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "BBC Blocker \u00b7 Home Control",
+  "version": "0.4.0",
+  "description": "Redirect listed BBC sites to our independent campaign on GitHub Pages and block matching embedded content.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "direct",
+        "enabled": true,
+        "path": "rules.json"
+      },
+      {
+        "id": "extended",
+        "enabled": false,
+        "path": "extended.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/*",
+        "https://www.google.co.uk/*",
+        "https://www.youtube.com/*",
+        "https://www.bing.com/*",
+        "https://duckduckgo.com/*"
+      ],
+      "js": [
+        "hide.js"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "*://*.bbc.co.uk/*",
+    "*://*.bbc.com/*",
+    "*://*.bbc.net.uk/*",
+    "*://*.bbci.co.uk/*",
+    "*://*.bbcimg.co.uk/*",
+    "*://*.bbcmedia.co.uk/*",
+    "*://*.bbctvapps.co.uk/*",
+    "*://*.bbciplayer.com/*",
+    "*://*.bbcsounds.com/*",
+    "*://*.bbcstudios.com/*",
+    "*://*.bbcworldwide.com/*",
+    "*://*.bbcgoodfood.com/*",
+    "*://*.bbcearth.com/*",
+    "*://*.bbcamerica.com/*",
+    "*://*.britbox.com/*",
+    "*://*.britbox.co.uk/*",
+    "*://*.uktv.co.uk/*",
+    "*://*.u.co.uk/*",
+    "*://*.bbcmaestro.com/*"
+  ],
+  "homepage_url": "https://adamjsmith197-bot.github.io/bbc-blocker/"
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "url": "https://adamjsmith197-bot.github.io/bbc-blocker/"
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "bbc.co.uk",
+        "bbc.com",
+        "bbc.net.uk",
+        "bbci.co.uk",
+        "bbcimg.co.uk",
+        "bbcmedia.co.uk",
+        "bbctvapps.co.uk",
+        "bbciplayer.com",
+        "bbcsounds.com",
+        "bbcstudios.com",
+        "bbcworldwide.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "requestMethods": [
+        "get"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "bbc.co.uk",
+        "bbc.com",
+        "bbc.net.uk",
+        "bbci.co.uk",
+        "bbcimg.co.uk",
+        "bbcmedia.co.uk",
+        "bbctvapps.co.uk",
+        "bbciplayer.com",
+        "bbcsounds.com",
+        "bbcstudios.com",
+        "bbcworldwide.com"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "bbc.co.uk",
+        "bbc.com",
+        "bbc.net.uk",
+        "bbci.co.uk",
+        "bbcimg.co.uk",
+        "bbcmedia.co.uk",
+        "bbctvapps.co.uk",
+        "bbciplayer.com",
+        "bbcsounds.com",
+        "bbcstudios.com",
+        "bbcworldwide.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "excludedRequestMethods": [
+        "get"
+      ]
+    }
+  }
+]

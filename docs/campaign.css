@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+:root{--ink:#181916;--gold:#ffda40;--paper:#fffaf0;--orange:#ff734f}
+body{font:17px/1.48 Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0}
+.wrap{width:min(1130px,89%);margin:auto}
+.line,label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:19px 0}header{border-bottom:3px solid}
+header strong{font-size:22px;letter-spacing:-1px;font-weight:1000;display:flex;align-items:center;gap:9px}
+.mark{display:inline-grid;place-content:center;background:var(--ink);color:var(--gold);font:900 37px/1 Arial;width:33px;height:33px;border-radius:6px}
+a,button{color:inherit;font-weight:bold;text-underline-offset:4px}
+a:hover,button:hover{text-decoration-thickness:3px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #165dcc;outline-offset:4px}
+header a,.actions a{font-size:15px}
+.gold{background:var(--gold)}
+.hero,.split{display:grid;align-items:center;grid-template-columns:1.18fr 1fr;gap:5%;padding:clamp(35px,4.6vw,72px) 0}
+.hero svg{width:100%;max-height:390px}
+.tag,caption,.ticket strong{font:700 13px/1.4 Consolas,monospace;letter-spacing:1.3px}
+h1,h2{font-weight:1000;letter-spacing:-.065em;line-height:.94;margin:20px 0}
+h1{font-size:clamp(60px,7.4vw,99px)}em{font-style:normal;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:.11em;text-underline-offset:.03em}
+.lead{font-size:clamp(18px,1.6vw,22px);max-width:510px;line-height:1.36}
+.actions{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:28px}
+.btn{background:var(--ink);color:white;padding:14px 20px;border-radius:7px;text-decoration:none}
+.btn:hover{color:var(--gold)}
+.ink{background:var(--ink);color:var(--paper)}
+.facts{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:3%;padding:38px 0}
+.facts div+div{border-left:1px solid #756f62;padding-left:9%}
+.facts b{font-size:clamp(25px,3vw,42px);color:var(--gold);letter-spacing:-.05em;line-height:1.1}
+.facts p{margin:9px 0 0;max-width:340px;font-size:16px}
+.split{align-items:start;grid-template-columns:1fr 1.15fr;gap:8%;padding:72px 0}
+h2{font-size:clamp(42px,4.5vw,67px)}
+.fine,small{font-size:15px;color:#504d46}
+.ticket{border:2px solid;padding:26px;background:white;box-shadow:7px 7px var(--ink);border-radius:6px}
+button{border:none;background:none;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:5px}
+.bar{display:flex;height:21px;border:2px solid;margin:18px 0 24px}
+i{background:#5986e4}i+i{background:var(--gold)}i:last-child{background:var(--orange)}
+label{font-weight:bold;gap:4px}
+.ticket p{font-size:15px;margin:2px 0;color:#504d46}
+input{width:100%;accent-color:var(--ink);margin:8px 0 18px;cursor:pointer}
+.total{border-top:2px dashed;margin:20px 0 6px;padding-top:14px}
+.rule{border-top:2px solid}
+table{border-collapse:collapse;width:100%;text-align:left}caption{text-align:left;padding-bottom:10px}
+td,th{padding:14px 0;border-bottom:1px solid}td{text-align:right;font-variant-numeric:tabular-nums}
+.source{display:block;margin:9px 0;font-size:16px}
+#about p:first-child{margin-top:0}
+@media(max-width:780px){.hero,.split,.facts{grid-template-columns:1fr;gap:24px}.hero svg{max-height:245px}.facts div+div{padding:20px 0 0;border-left:none;border-top:1px solid #756f62}.facts p{max-width:none}.facts b{font-size:34px}.split{padding:42px 0}.ticket{padding:16px}h1{font-size:clamp(48px,13.5vw,76px)}header strong{font-size:17px}header a{font-size:13px}.mark{width:24px;height:25px;font-size:29px}.actions{gap:16px}td,th,label{font-size:15px}.wrap{width:90%}body{font-size:16px}.tag,caption{font-size:12px}}
+.notice{padding:18px 0;font-size:16px}.notice b{margin-right:12px;color:var(--gold)}.notice a{display:inline-block;margin-left:10px;color:var(--gold)}
+.cases article{border-top:2px solid;padding:22px 0 28px}.cases article:first-child{padding-top:0;border:0}.cases article:last-child{padding-bottom:0}
+.cases h3{font-size:clamp(23px,2vw,30px);line-height:1.13;letter-spacing:-.035em;margin:12px 0}.cases p{margin:12px 0}.cases a{font-size:15px}
+.record .tag{color:#823418}.cases .tag{letter-spacing:1px}
+@media(min-width:781px){.record>div:first-child{position:sticky;top:30px}}
+@media(max-width:780px){.notice a{margin-left:0}.notice{font-size:15px}.record .cases{border-top:2px solid;padding-top:22px}}
+@media(max-width:370px){header a{font-size:12px}header strong{font-size:15px}.hero h1{font-size:12vw}}
