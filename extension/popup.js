@@ -31,3 +31,16 @@ async function report(){
  document.getElementById('nfStatus').textContent=text;
 }
 report();
+(async()=>{
+ try{
+  const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
+  const info=await chrome.tabs.sendMessage(tab.id,'stream-status');
+  if(info?.key){
+   const key='service_'+info.key;
+   const s=(await chrome.storage.local.get(key))[key];
+   const match=s?.nfProfiles?.find(p=>p.name.trim().normalize('NFC').toLowerCase()===info.viewer);
+   const text=!s?.netflix||!info.eligible?'Inactive on this page':s.nfSelected?(match?'Filtering '+match.name:'No matching profile'):'Filtering everyone';
+   document.getElementById('streamStatus').textContent=text+' · '+info.count+' hidden';
+  }
+ }catch{}
+})();

@@ -25,3 +25,4 @@ input[type=text],input[type=search]{flex:1;min-width:120px}
 #examples{display:flex;gap:6px;flex-wrap:wrap}#examples span{padding:6px 10px;background:white;border-radius:5px;font-size:14px}
 footer{padding:0 0 30px}#warn{color:#982e15}
 @media(max-width:700px){.grid{display:block}section,.hero,#sim{padding:16px}#titles .row>span{flex-basis:100%}header strong{font-size:17px}}
+[hidden]{display:none!important}.hero h1{font-size:clamp(32px,5vw,54px)}.hero label{font-weight:bold}.hero select{font-size:16px}.hero #permission{font-size:14px;font-weight:600}.hero #permission:empty{display:none}

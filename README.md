@@ -25,7 +25,7 @@ Publish the docs directory on main with GitHub Pages. When changing extension fi
 
 The guide records selected UK listings with a check date, platform source and a separate source for the BBC connection. A broadcast credit does not establish a production credit or financial interest. See the guide for attribution. Broadcast metadata from TVmaze is available under CC BY-SA 4.0.
 
-## Netflix profile filtering · 0.7.0
+## Netflix profile filtering Â· 0.7.0
 
 [Try the interactive demo](https://adamjsmith197-bot.github.io/bbc-blocker/netflix-demo.html) without a Netflix account. It uses fictional profiles, keeps changes in memory and resets on reload.
 
@@ -38,3 +38,13 @@ The guide records selected UK listings with a check date, platform source and a 
 No credentials are collected. Selected names, exceptions, checklist entries and cached catalogue data stay in extension storage in this browser. In selected mode a profile hint can be held in session storage per tab. The extension sends no profile names or viewing history to the project. The fixed public netflix-titles.json feed contains titles, years and IDs only. It is checked daily when enabled and in use, with a manual refresh, hourly retries on failure and cached or bundled fallback. The old netflix-ids.json feed remains for earlier releases.
 
 Edit docs/catalogue.json only after checking the BBC connection and current UK listings. Run python build.py to rebuild the directory, both feeds, standalone demo and extension ZIP. Keep manifest.json at the ZIP root. Test with python test_profiles.py using Playwright Chromium. The weekly review runs separately from the extension.
+
+## Streaming services in 0.8.0
+
+[Try sample profiles](https://adamjsmith197-bot.github.io/bbc-blocker/streaming-demo.html?service=prime). Extract the ZIP, load or reload its folder in Chrome or Edge, then open Manage streaming services. Choose Prime Video, Disney+, Paramount+, NOW, Acorn TV or U. Enable each separately, accept the site prompt if shown and reload the service tab. Netflix settings are preserved. Sky Go has a checklist only.
+
+Choose everyone or add exact profile names. Each service has independent local exceptions and checklists. Selected mode relies on visible names or the last recognised profile in a tab and can miss a switch. The filter hides cards and attempts to cover and pause playback for known links only. Different seasons, episodes, regions, layouts and apps may bypass it. These integrations were tested on simulated pages. They do not manage accounts or provide enforced parental controls.
+
+Prime requests site access including www.amazon.co.uk, with injection there limited to /gp/video/, /Amazon-Video/ and /primevideo/. U uses existing partner-site access. Disable whole-site U blocking in the extension and DNS before using individual filters. Turn off a service and reload open tabs to stop filtering.
+
+The extension checks the shared UK feed daily while in use. No profile names or viewing history are sent. Keep verified service URL identifiers in streamIds in docs/catalogue.json. Leave uncertain identifiers out for checklist-only listings. Run python build.py, python test_profiles.py and python test_streaming.py before release.

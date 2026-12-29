@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "BBC Blocker \u00b7 Home Control",
-  "version": "0.7.0",
-  "description": "Redirect BBC sites, allow Sounds and filter listed Netflix titles by profile in this browser.",
+  "version": "0.8.0",
+  "description": "Redirect BBC sites, allow Sounds and filter listed UK streaming titles by service and profile.",
   "permissions": [
     "declarativeNetRequest",
-    "storage"
+    "storage",
+    "scripting"
   ],
   "declarative_net_request": {
     "rule_resources": [
@@ -76,5 +77,16 @@
   "background": {
     "service_worker": "feed.js"
   },
-  "options_page": "profiles.html"
+  "options_page": "profiles.html",
+  "optional_host_permissions": [
+    "https://www.primevideo.com/*",
+    "https://www.amazon.co.uk/*",
+    "https://watch.amazon.co.uk/*",
+    "https://www.disneyplus.com/*",
+    "https://www.paramountplus.com/*",
+    "https://www.intl.paramountplus.com/*",
+    "https://www.nowtv.com/*",
+    "https://acorn.tv/*",
+    "https://www.acorn.tv/*"
+  ]
 }

@@ -23,7 +23,12 @@
     "role": "Licensing",
     "credit": "Ludo Studio · BBC Studios licensing",
     "source": "https://www.bluey.tv/media-hub/about-bluey/",
-    "checked": "2026-12-29"
+    "checked": "2026-12-29",
+    "streamIds": {
+      "disney": [
+        "fa6973b9-e7cf-49fb-81a2-d4908e4bf694"
+      ]
+    }
   },
   {
     "title": "Bodyguard",
@@ -49,7 +54,12 @@
     "role": "Broadcast",
     "credit": "BBC One",
     "source": "https://www.tvmaze.com/shows/394/call-the-midwife",
-    "checked": "2026-12-29"
+    "checked": "2026-12-29",
+    "streamIds": {
+      "u": [
+        "call-the-midwife"
+      ]
+    }
   },
   {
     "title": "Cunk on Earth",
@@ -98,7 +108,16 @@
     "role": "Production",
     "credit": "BBC Studios co-production",
     "source": "https://rts.org.uk/index.php/article/bbc-studios-partners-amazon-comedy-series-good-omens",
-    "checked": "2026-12-29"
+    "checked": "2026-12-29",
+    "streamIds": {
+      "prime": [
+        "0RJ91MRHEBXWEYKIZD3VZFINRQ",
+        "0Q7GFNBQ6IPO87MX4G4WD4GT4I",
+        "0H2D58AC8YVVZ44OTTZ1LGUFHW",
+        "amzn1.dv.gti.3fb94d51-bb5a-48c6-bce6-a2ea65fe32b5",
+        "amzn1.dv.gti.cd3b3490-db56-4b50-890b-caed856b1122"
+      ]
+    }
   },
   {
     "title": "Happy Valley",
@@ -138,7 +157,12 @@
     "role": "Broadcast",
     "credit": "BBC America",
     "source": "https://www.bbcstudiospressroom.com/press/bbc-america-is-all-about-eve/",
-    "checked": "2026-12-29"
+    "checked": "2026-12-29",
+    "streamIds": {
+      "disney": [
+        "c9d3b601-54db-42d1-a1ed-8950cea491b1"
+      ]
+    }
   },
   {
     "title": "Line of Duty",
@@ -154,7 +178,15 @@
     "role": "Broadcast",
     "credit": "BBC One",
     "source": "https://www.tvmaze.com/shows/353/line-of-duty",
-    "checked": "2026-12-29"
+    "checked": "2026-12-29",
+    "streamIds": {
+      "disney": [
+        "a51ce5c5-27fc-45bc-bc20-030ca8c7bac1"
+      ],
+      "acorn": [
+        "lineofduty"
+      ]
+    }
   },
   {
     "title": "Luther",
@@ -196,7 +228,15 @@
     "role": "Broadcast",
     "credit": "BBC One",
     "source": "https://www.tvmaze.com/shows/335/sherlock",
-    "checked": "2026-12-29"
+    "checked": "2026-12-29",
+    "streamIds": {
+      "disney": [
+        "d1c9628e-f21e-4369-bdb6-42ef4fd8d8b3"
+      ],
+      "now": [
+        "iYEQZ1fR3ZWFrDwvK38WVf"
+      ]
+    }
   },
   {
     "title": "The Fall",
@@ -210,7 +250,22 @@
     "role": "Broadcast",
     "credit": "BBC Two",
     "source": "https://www.tvmaze.com/shows/320/the-fall",
-    "checked": "2026-12-29"
+    "checked": "2026-12-29",
+    "streamIds": {
+      "prime": [
+        "0LY10M8N3MLU6720045E97NWG2",
+        "0PGPB946YQB5775BK4WFIOLX4P",
+        "0T4OEGMDUIPVT7U33FURP8NOR6",
+        "0L46WTPY6YP9TJBT4DJ94N55EI",
+        "amzn1.dv.gti.e0a9f667-4f11-b8eb-1399-944846264a62"
+      ],
+      "disney": [
+        "4a38c2d5-4862-4b8f-adde-1f5ea2b84a84"
+      ],
+      "paramount": [
+        "the-fall"
+      ]
+    }
   },
   {
     "title": "The Hour",
@@ -222,7 +277,16 @@
     "role": "Broadcast",
     "credit": "BBC Two",
     "source": "https://www.tvmaze.com/shows/1103/the-hour",
-    "checked": "2026-12-29"
+    "checked": "2026-12-29",
+    "streamIds": {
+      "prime": [
+        "0S5LZCJHEGI4IUZFZJJA00L2EX",
+        "0HH2LSLVNG86LE0S8GE7TYR4BM",
+        "0IMN0DRGT5YU0Y71RSVAPVM8LU",
+        "0JPU1M0TVVEATBMJNMOYTZ85I9",
+        "amzn1.dv.gti.e424a5e5-fbe9-40cf-b194-fb825bb8d8ff"
+      ]
+    }
   },
   {
     "title": "The Last Kingdom",
