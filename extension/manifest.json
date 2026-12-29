@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BBC Blocker \u00b7 Home Control",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Redirect listed BBC sites to our independent campaign on GitHub Pages and block matching embedded content.",
   "permissions": [
     "declarativeNetRequest",
@@ -38,6 +38,14 @@
       "js": [
         "hide.js"
       ]
+    },
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "netflix.js"
+      ]
     }
   ],
   "action": {
@@ -64,5 +72,8 @@
     "*://*.u.co.uk/*",
     "*://*.bbcmaestro.com/*"
   ],
-  "homepage_url": "https://adamjsmith197-bot.github.io/bbc-blocker/"
+  "homepage_url": "https://adamjsmith197-bot.github.io/bbc-blocker/",
+  "background": {
+    "service_worker": "feed.js"
+  }
 }
