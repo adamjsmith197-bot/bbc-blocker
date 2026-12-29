@@ -8,6 +8,10 @@ An independent UK campaign for viewer choice and stronger safeguarding. The page
 
 Extract the ZIP, open Manage extensions in Chrome or Edge, enable Developer mode and choose Load unpacked. Select the directory containing manifest.json. The same files are in the extension directory. Review the permissions first. This is an unpacked extension, with manual updates. To uninstall use Remove.
 
+## BBC Sounds
+
+Turn on Allow BBC Sounds in the popup and reload the Sounds tab. This opt-in exception permits Sounds pages, resources within them and related account hosts. Other BBC pages still redirect. If using Home Control DNS, also enable the Home Sounds exception. DNS access is shared across clients using that Home rule. Clients without this browser extension may regain access to other BBC services. Turn both options off to restore full blocking, then close any open player tabs.
+
 ## Behaviour and privacy
 
 Core rules redirect top-level GET visits for 11 domains and subdomains to one fixed GitHub Pages URL. Embedded requests and other methods are blocked. Eight partner domains are optional. The extension can hide links on selected search engines and YouTube. These heuristics can miss content or hide unrelated results. DNS filtering is separate and cannot display a campaign page on its own.

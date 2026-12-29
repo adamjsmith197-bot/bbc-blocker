@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BBC Blocker \u00b7 Home Control",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Redirect listed BBC sites to our independent campaign on GitHub Pages and block matching embedded content.",
   "permissions": [
     "declarativeNetRequest",
@@ -18,6 +18,11 @@
         "id": "extended",
         "enabled": false,
         "path": "extended.json"
+      },
+      {
+        "id": "sounds",
+        "enabled": false,
+        "path": "sounds.json"
       }
     ]
   },

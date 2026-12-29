@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "priority": 5,
+    "action": {
+      "type": "allowAllRequests"
+    },
+    "condition": {
+      "regexFilter": "^https?://((www\\.)?bbc\\.(co\\.uk|com)/sounds([/?#]|$)|([a-z0-9-]+\\.)*(bbcsounds\\.com|sounds\\.bbc\\.(co\\.uk|com))/)",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 5,
+    "action": {
+      "type": "allowAllRequests"
+    },
+    "condition": {
+      "requestDomains": [
+        "session.bbc.co.uk",
+        "session.bbc.com",
+        "account.bbc.co.uk",
+        "account.bbc.com",
+        "login.bbc.co.uk",
+        "id.bbc.co.uk"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  }
+]
